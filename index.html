@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan SDARY - Pengetua Edition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @media print {
+            @page { size: A4; margin: 0 !important; }
+            body { margin: 0 !important; padding: 0 !important; -webkit-print-color-adjust: exact; }
+            .no-print { display: none !important; }
+            .a4-page { 
+                margin: 0 !important; border: none !important; box-shadow: none !important;
+                width: 210mm; height: 296.5mm; overflow: hidden !important;
+            }
+        }
+
+        .a4-page {
+            width: 210mm; height: 296.5mm;
+            padding: 15mm 15mm 15mm 22mm;
+            margin: 10px auto;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+            border: 1px solid #ddd;
+            position: relative;
+            overflow: hidden;
+            background-image: 
+                radial-gradient(#cbd5e1 0.7px, transparent 0.7px),
+                linear-gradient(90deg, rgba(241, 245, 249, 0.5) 1px, transparent 1px);
+            background-size: 20px 20px, 40px 40px;
+        }
+
+        .sidebar-decor {
+            position: absolute; left: 0; top: 0; bottom: 0; width: 12px;
+            background: #1e3a8a;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+        }
+        .sidebar-accent {
+            position: absolute; left: 12px; top: 0; bottom: 0; width: 4px;
+            background: #facc15;
+        }
+
+        .watermark {
+            position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%) rotate(-30deg);
+            font-size: 8rem; font-weight: 900; color: rgba(226, 232, 240, 0.4);
+            white-space: nowrap; pointer-events: none; z-index: 0;
+            text-transform: uppercase; letter-spacing: 1rem;
+        }
+
+        .top-right-decor {
+            position: absolute; top: 0; right: 0; width: 250px; height: 200px;
+            background: linear-gradient(225deg, #1e3a8a 0%, #3b82f6 30%, transparent 30.5%);
+            z-index: 1;
+        }
+
+        .content-wrap { position: relative; z-index: 10; flex: 1; display: flex; flex-direction: column; }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            border-radius: 6px; padding: 12px; margin-bottom: 15px;
+        }
+
+        .section-header {
+            display: flex; align-items: center; gap: 10px;
+            font-weight: 800; font-size: 11px; color: #1e3a8a;
+            text-transform: uppercase; margin-bottom: 10px;
+        }
+        .section-header::after {
+            content: ""; flex: 1; height: 2px;
+            background: linear-gradient(to right, #facc15, transparent);
+        }
+
+        #out-gambar img { 
+            height: 100px; width: 100%; object-fit: cover; 
+            border: 3px solid white; box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 pb-10 font-sans">
+
+    <div class="no-print max-w-5xl mx-auto bg-white p-6 shadow-2xl mb-4 border-b-8 border-blue-800 rounded-b-2xl">
+        <h2 class="font-black text-blue-900 text-lg uppercase mb-4 italic tracking-widest">SDARY Report Engine v3.2</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-[11px]">
+            <div class="space-y-3">
+                <div><label class="font-bold text-gray-500">NAMA PROGRAM</label><input type="text" id="in-nama" class="w-full p-2 border-2 rounded"></div>
+                <div class="grid grid-cols-3 gap-2">
+                    <div><label class="font-bold text-gray-500">TARIKH</label><input type="date" id="in-tarikh" class="w-full p-2 border-2 rounded"></div>
+                    <div><label class="font-bold text-gray-500">MASA</label><input type="text" id="in-masa" class="w-full p-2 border-2 rounded"></div>
+                    <div><label class="font-bold text-gray-500">LOKASI</label><input type="text" id="in-tempat" class="w-full p-2 border-2 rounded"></div>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <div><label class="font-bold text-blue-600 uppercase">Disediakan Oleh (Nama)</label><input type="text" id="in-penyedia" class="w-full p-2 border-2 border-blue-100 rounded"></div>
+                    <div><label class="font-bold text-red-600 uppercase">Disahkan Oleh (Nama Pengetua)</label><input type="text" id="in-pengesah" class="w-full p-2 border-2 border-red-100 rounded"></div>
+                </div>
+                <div><label class="font-bold text-gray-500">GAMBAR (MAX 6)</label><input type="file" id="in-gambar" accept="image/*" multiple class="w-full text-[10px] bg-blue-50 p-2 border-dashed border-2 border-blue-200"></div>
+            </div>
+            <div class="space-y-3">
+                <div><label class="font-bold text-gray-500 uppercase">Aktiviti (Guna Koma)</label><textarea id="in-aktiviti" rows="3" class="w-full p-2 border-2 rounded"></textarea></div>
+                <div class="grid grid-cols-2 gap-2">
+                    <div><label class="font-bold text-blue-700">KEKUATAN</label><textarea id="in-kelebihan" rows="3" class="w-full p-2 border-2 rounded"></textarea></div>
+                    <div><label class="font-bold text-red-700">KELEMAHAN</label><textarea id="in-kelemahan" rows="3" class="w-full p-2 border-2 rounded"></textarea></div>
+                </div>
+            </div>
+        </div>
+        <div class="flex gap-4 mt-6">
+            <button onclick="janaLaporan()" class="flex-1 bg-blue-800 text-white py-3 rounded-lg font-black uppercase tracking-widest hover:bg-blue-700 shadow-lg transition-all">Update Preview</button>
+            <button onclick="window.print()" class="flex-1 bg-emerald-600 text-white py-3 rounded-lg font-black uppercase tracking-widest hover:bg-emerald-500 shadow-lg transition-all">Print ke PDF</button>
+        </div>
+    </div>
+
+    <div class="a4-page">
+        <div class="sidebar-decor"></div>
+        <div class="sidebar-accent"></div>
+        <div class="top-right-decor"></div>
+        <div class="watermark">SDARY</div>
+
+        <div class="content-wrap">
+            <div class="flex justify-between items-start mb-6 pr-24">
+                <div>
+                    <p class="text-[10px] font-black text-blue-800 tracking-[0.4em]">LAPORAN RASMI</p>
+                    <h1 class="text-3xl font-black text-slate-900 leading-tight uppercase italic">Dokumentasi<br>Program</h1>
+                    <div class="h-1 w-20 bg-yellow-400 mt-1"></div>
+                </div>
+                <div class="text-right">
+                    <h2 class="text-sm font-bold text-red-700 uppercase">SMK Dato Abdul<br>Rahman Yassin</h2>
+                    <p class="text-[8px] text-slate-400 font-mono mt-1 italic">CODE: SDARY-2026-FINAL</p>
+                </div>
+            </div>
+
+            <div class="glass-panel">
+                <div class="section-header">Maklumat Am</div>
+                <table class="w-full text-[11px]">
+                    <tr><td class="font-black text-slate-400 w-28 py-1 uppercase tracking-widest">Program</td><td class="font-black text-blue-900 py-1 uppercase">: <span id="out-nama">-</span></td></tr>
+                    <tr><td class="font-black text-slate-400 py-1 uppercase tracking-widest">Tarikh/Masa</td><td class="py-1">: <span id="out-tarikh-masa">-</span></td></tr>
+                    <tr><td class="font-black text-slate-400 py-1 uppercase tracking-widest">Lokasi</td><td class="py-1 uppercase">: <span id="out-tempat">-</span></td></tr>
+                </table>
+            </div>
+
+            <div class="mb-4">
+                <div class="section-header">Pengisian Program</div>
+                <div class="bg-white/60 p-3 border-l-4 border-yellow-400 min-h-[50px]">
+                    <ul id="out-aktiviti" class="text-[10px] text-slate-800 font-bold list-disc pl-5 space-y-1"></ul>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 mb-5">
+                <div class="border-t-4 border-blue-900 bg-blue-50/50 p-2">
+                    <p class="text-[9px] font-black text-blue-900 uppercase mb-1">✔ Kekuatan</p>
+                    <p id="out-kelebihan" class="text-[10px] font-medium leading-tight text-slate-600">-</p>
+                </div>
+                <div class="border-t-4 border-red-800 bg-red-50/50 p-2">
+                    <p class="text-[9px] font-black text-red-800 uppercase mb-1">✘ Kelemahan</p>
+                    <p id="out-kelemahan" class="text-[10px] font-medium leading-tight text-slate-600">-</p>
+                </div>
+            </div>
+
+            <div class="flex-1">
+                <div class="section-header">Galeri Dokumentasi</div>
+                <div id="out-gambar" class="grid grid-cols-3 gap-3 p-2 bg-slate-100/50 rounded-lg border-2 border-dashed border-slate-200"></div>
+            </div>
+
+            <div class="mt-4 pt-6 border-t-2 border-slate-100 grid grid-cols-2 text-center text-[10px] font-black uppercase text-slate-500">
+                <div class="relative px-4">
+                    <p class="mb-10 text-slate-400">Disediakan Oleh:</p>
+                    <p id="out-penyedia" class="text-slate-900 font-black mb-1">-</p>
+                    <div class="w-full h-px bg-slate-300 mx-auto"></div>
+                    <p class="mt-1 text-[8px]">Penyelaras Program</p>
+                </div>
+                <div class="relative px-4">
+                    <p class="mb-10 text-slate-400">Disahkan Oleh:</p>
+                    <p id="out-pengesah" class="text-slate-900 font-black mb-1">-</p>
+                    <div class="w-full h-px bg-slate-300 mx-auto"></div>
+                    <p class="mt-1 text-[8px] text-red-700">PENGETUA</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function janaLaporan() {
+            document.getElementById('out-nama').innerText = document.getElementById('in-nama').value || 'SILA ISI NAMA PROGRAM';
+            document.getElementById('out-tempat').innerText = document.getElementById('in-tempat').value || '-';
+            document.getElementById('out-kelebihan').innerText = document.getElementById('in-kelebihan').value || '-';
+            document.getElementById('out-kelemahan').innerText = document.getElementById('in-kelemahan').value || '-';
+            document.getElementById('out-penyedia').innerText = (document.getElementById('in-penyedia').value || '-').toUpperCase();
+            document.getElementById('out-pengesah').innerText = (document.getElementById('in-pengesah').value || '-').toUpperCase();
+
+            const dVal = document.getElementById('in-tarikh').value;
+            let dStr = '-';
+            if(dVal) { dStr = new Date(dVal).toLocaleDateString('ms-MY', {day:'numeric', month:'short', year:'numeric'}); }
+            document.getElementById('out-tarikh-masa').innerText = (dStr + " / " + document.getElementById('in-masa').value) || '-';
+
+            const list = document.getElementById('out-aktiviti');
+            list.innerHTML = '';
+            document.getElementById('in-aktiviti').value.split(',').forEach(t => {
+                if(t.trim()) { let li = document.createElement('li'); li.innerText = t.trim(); list.appendChild(li); }
+            });
+
+            const gallery = document.getElementById('out-gambar');
+            gallery.innerHTML = '';
+            const files = Array.from(document.getElementById('in-gambar').files).slice(0, 6);
+            files.forEach(f => {
+                const r = new FileReader();
+                r.onload = e => { 
+                    const img = document.createElement('img'); 
+                    img.src = e.target.result; 
+                    gallery.appendChild(img); 
+                };
+                r.readAsDataURL(f);
+            });
+        }
+    </script>
+</body>
+</html>
